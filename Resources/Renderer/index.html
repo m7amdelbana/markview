@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!--
+    Only Markview's own bundled scripts and styles may load (served from markview://app).
+    Inline scripts, event-handler attributes, frames, plugins, forms and network
+    requests are all refused. Images may come from the bundle, from local files
+    (markview://local, images only) or data: URLs.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src markview://app; style-src markview://app; img-src markview://app markview://local data:; font-src markview://app; media-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="vendor/github-markdown.css">
+  <link rel="stylesheet" href="vendor/hljs-github.css" media="(prefers-color-scheme: light)">
+  <link rel="stylesheet" href="vendor/hljs-github-dark.css" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="markview.css">
+  <script src="vendor/marked.umd.js"></script>
+  <script src="vendor/purify.min.js"></script>
+  <script src="vendor/highlight.min.js"></script>
+  <script src="vendor/hljs-languages.min.js"></script>
+</head>
+<body>
+  <main id="page">
+    <article id="content" class="markdown-body"></article>
+  </main>
+  <script src="renderer.js"></script>
+</body>
+</html>

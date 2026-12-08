@@ -1,0 +1,164 @@
+/* Markview's additions on top of github-markdown-css. Light and dark follow the system. */
+
+:root {
+  --mv-bg: #ffffff;
+  --mv-muted: #59636e;
+  --mv-border: #d1d9e0;
+  --mv-subtle: #f6f8fa;
+  --mv-note: #0969da;
+  --mv-tip: #1a7f37;
+  --mv-important: #8250df;
+  --mv-warning: #9a6700;
+  --mv-caution: #d1242f;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --mv-bg: #0d1117;
+    --mv-muted: #9198a1;
+    --mv-border: #3d444d;
+    --mv-subtle: #151b23;
+    --mv-note: #4493f8;
+    --mv-tip: #3fb950;
+    --mv-important: #ab7df8;
+    --mv-warning: #d29922;
+    --mv-caution: #f85149;
+  }
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--mv-bg);
+}
+
+#page {
+  box-sizing: border-box;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 36px 48px 96px;
+}
+
+.markdown-body {
+  font-size: 15px;
+  background: transparent;
+}
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4,
+.markdown-body h5,
+.markdown-body h6 {
+  scroll-margin-top: 16px;
+}
+
+/* Code blocks and their copy button */
+.markdown-body pre.mv-code {
+  position: relative;
+}
+
+.markdown-body pre.mv-code code.hljs {
+  padding: 0;
+  background: transparent;
+}
+
+.mv-copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 3px 9px;
+  font: 12px -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--mv-muted);
+  background: var(--mv-bg);
+  border: 1px solid var(--mv-border);
+  border-radius: 6px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 120ms ease-in-out;
+}
+
+pre.mv-code:hover .mv-copy,
+.mv-copy:focus-visible {
+  opacity: 1;
+}
+
+/* GitHub alerts: > [!NOTE] */
+.markdown-body .markdown-alert {
+  padding: 8px 16px;
+  margin-bottom: 16px;
+  color: inherit;
+  border-left: 0.25em solid var(--mv-border);
+}
+
+.markdown-body .markdown-alert > :first-child { margin-top: 0; }
+.markdown-body .markdown-alert > :last-child { margin-bottom: 0; }
+
+.markdown-body .markdown-alert .markdown-alert-title {
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.markdown-body .markdown-alert-note { border-left-color: var(--mv-note); }
+.markdown-body .markdown-alert-note .markdown-alert-title { color: var(--mv-note); }
+.markdown-body .markdown-alert-tip { border-left-color: var(--mv-tip); }
+.markdown-body .markdown-alert-tip .markdown-alert-title { color: var(--mv-tip); }
+.markdown-body .markdown-alert-important { border-left-color: var(--mv-important); }
+.markdown-body .markdown-alert-important .markdown-alert-title { color: var(--mv-important); }
+.markdown-body .markdown-alert-warning { border-left-color: var(--mv-warning); }
+.markdown-body .markdown-alert-warning .markdown-alert-title { color: var(--mv-warning); }
+.markdown-body .markdown-alert-caution { border-left-color: var(--mv-caution); }
+.markdown-body .markdown-alert-caution .markdown-alert-title { color: var(--mv-caution); }
+
+/* Task lists */
+.markdown-body .contains-task-list {
+  padding-left: 1.4em;
+}
+
+.markdown-body .task-list-item {
+  list-style-type: none;
+}
+
+.markdown-body .task-list-item-checkbox {
+  margin: 0 0.35em 0.25em -1.4em;
+  vertical-align: middle;
+}
+
+/* Remote images are never fetched */
+.mv-remote-image {
+  display: inline-block;
+  padding: 1px 8px;
+  font-size: 12px;
+  color: var(--mv-muted);
+  background: var(--mv-subtle);
+  border: 1px dashed var(--mv-border);
+  border-radius: 6px;
+}
+
+/* YAML front matter */
+.mv-frontmatter {
+  margin-bottom: 16px;
+  color: var(--mv-muted);
+}
+
+.mv-frontmatter summary {
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.mv-frontmatter pre {
+  margin-top: 8px;
+}
+
+.mv-empty {
+  color: var(--mv-muted);
+  font-style: italic;
+}
+
+::selection {
+  background: rgba(84, 142, 255, 0.3);
+}
